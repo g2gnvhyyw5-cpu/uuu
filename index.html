@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141b"><title>陆淮序 · iPhone</title>
+<style>
+:root{--bg:#090c11;--screen:#11161f;--panel:#1a212c;--panel2:#222b38;--line:#303b4a;--text:#edf1f6;--muted:#8995a5;--red:#a64b52;--gold:#b69a70;--green:#6e9a84}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 8%,#303744,#10141b 48%,#07090d);display:grid;place-items:center;padding:16px;color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.phone{width:min(402px,100%);height:min(860px,calc(100dvh - 24px));min-height:620px;border:1px solid #59616d;border-radius:43px;padding:10px;background:#07090d;box-shadow:0 30px 100px #000c,inset 0 0 0 1px #ffffff10}
+.screen{height:100%;border-radius:33px;overflow:hidden;background:var(--screen);position:relative;display:flex;flex-direction:column}
+.status{height:35px;flex:none;padding:0 22px;display:flex;justify-content:space-between;align-items:center;background:#121720;font-size:12px;z-index:3}.status-right{letter-spacing:2px}
+.view{display:none;flex:1;min-height:0;flex-direction:column}.view.active{display:flex}
+.lock{position:relative;overflow:hidden;background:linear-gradient(155deg,#29313e,#151c27 55%,#0b1018)}
+.lock:before{content:"";position:absolute;width:380px;height:380px;border:1px solid #ffffff0a;border-radius:50%;top:65px;left:50%;transform:translateX(-50%);box-shadow:0 0 0 40px #ffffff04,0 0 0 84px #ffffff03}
+.locktop{text-align:center;padding:35px 20px 0;position:relative}.date{font-size:12px;color:#b8c2ce;letter-spacing:.12em}.clock{font-size:78px;line-height:1.2;font-weight:250;letter-spacing:-5px;margin-top:8px;font-variant-numeric:tabular-nums}.weather{font-size:11px;color:#aab5c3;margin-top:3px}
+.notifs{position:relative;margin:22px 15px 0;display:grid;grid-auto-rows:max-content;align-content:start;gap:8px;flex:1;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:0 0 8px}
+.notif{padding:12px 14px;background:#ffffff0d;border:1px solid #ffffff17;border-radius:15px;backdrop-filter:blur(12px)}
+.nh{display:flex;justify-content:space-between;color:#b2bdca;font-size:9px;letter-spacing:.08em}.nt{font-size:12px;font-weight:650;margin:7px 0 3px}.nb{font-size:11px;color:#c4ccd6;line-height:1.55}
+.unlock{flex:none;margin-top:0;padding:12px 24px 25px;text-align:center;position:relative}.unlock small{display:block;color:#b0bac7;font-size:10px;letter-spacing:.12em;margin-bottom:13px}
+.slider{height:52px;border:1px solid #ffffff30;border-radius:28px;background:#ffffff0a;padding:4px;position:relative;touch-action:pan-y;user-select:none}
+.slider-label{position:absolute;inset:0;display:grid;place-items:center;color:#c4ccd6;font-size:11px;letter-spacing:.12em;pointer-events:none}
+.thumb{height:42px;width:42px;border-radius:50%;background:#e9edf2;color:#171d26;display:grid;place-items:center;position:relative;z-index:1;box-shadow:0 3px 12px #0008;cursor:grab}.thumb svg{width:17px;height:17px}
+.home{background:linear-gradient(#151b25,#10151d)}
+.homehead{padding:19px 21px 12px;display:flex;justify-content:space-between;align-items:center}
+.eyebrow{font-size:9px;color:var(--muted);letter-spacing:.18em}.greeting{font-size:23px;margin-top:4px;font-weight:550}.avatar{width:40px;height:40px;border-radius:50%;border:1px solid #5b6470;display:grid;place-items:center;font-family:serif;color:#dfd1bc}
+.widget{margin:4px 15px 13px;border:1px solid var(--line);border-radius:17px;padding:13px 15px;background:linear-gradient(135deg,#222b38,#171e29)}
+.widgettop{display:flex;justify-content:space-between;color:#9ba7b7;font-size:9px;letter-spacing:.1em}.widget p{font-size:11px;line-height:1.6;color:#d0d7e0;margin:8px 0 0}
+.apps{padding:10px 20px;display:grid;grid-template-columns:repeat(4,1fr);gap:19px 8px}
+.app{border:0;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;min-width:0}
+.appicon{width:53px;height:53px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#354050,#1b222d);border:1px solid #ffffff16;box-shadow:0 6px 16px #0004}
+.appicon svg{width:24px;height:24px;fill:none;stroke:#e0e6ed;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.appname{font-size:10px;color:#d7dde5;white-space:nowrap}.red .appicon{background:linear-gradient(145deg,#78434a,#342128)}.gold .appicon{background:linear-gradient(145deg,#756347,#2c281f)}.green .appicon{background:linear-gradient(145deg,#426657,#1b2b28)}
+.dock{margin:auto 13px 13px;padding:10px 9px;border-radius:21px;background:#ffffff0a;border:1px solid #ffffff12;display:flex;justify-content:space-around}
+.dock .appicon{width:46px;height:46px;border-radius:14px}
+.appview{background:#111720}.appbar{height:52px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:12px}
+.back{background:none;border:0;color:#dce2e9;padding:8px 0;font-size:13px;cursor:pointer}.apptitle{font-size:13px;font-weight:650}.appsub{margin-left:auto;color:var(--muted);font-size:9px}
+.content{padding:15px;overflow:auto;flex:1;min-height:0}.section{font-size:9px;letter-spacing:.16em;color:#8f9bab;margin:4px 0 11px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px}
+.card h3{font-size:13px;margin:0 0 6px;font-weight:650}.card p{font-size:11px;color:#bdc6d2;line-height:1.65;margin:0}.meta{font-size:9px;color:#8491a2;margin-bottom:7px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.small{font-size:10px}
+.pill{font-size:9px;color:#c5b18f;border:1px solid #655943;padding:3px 6px;border-radius:9px}
+.searchbox{width:100%;border:1px solid #364253;background:#0d1219;color:#e9edf3;border-radius:11px;padding:11px 12px;font-size:12px;outline:none;margin-bottom:12px}
+.contact{display:flex;align-items:center;gap:11px;padding:11px 2px;border-bottom:1px solid #27313e;cursor:pointer}
+.face{width:39px;height:39px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#475365,#252d39);border:1px solid #657080;color:#eee;font-family:serif}
+.cname{font-size:12px;font-weight:600}.preview{font-size:10px;color:#929eae;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctime{font-size:9px;color:#8491a1;margin-left:auto;align-self:flex-start}
+.chatrow{display:flex;gap:8px;margin:13px 0;align-items:flex-start}.chatrow.me{flex-direction:row-reverse}.bubble{max-width:82%;background:#222c39;border:1px solid #344153;border-radius:13px;padding:9px 11px;font-size:11px;line-height:1.65;color:#e1e6ed}.me .bubble{background:#3b3033;border-color:#5a4248}.chattime{font-size:8px;color:#778496;margin-top:4px}
+.replybar{display:flex;gap:7px;padding:10px 12px;border-top:1px solid var(--line);background:#141b25}.replybar input{flex:1;min-width:0;background:#0c1118;border:1px solid #354153;border-radius:18px;padding:9px 12px;color:#e8edf4;font-size:11px}.replybar button,.action{background:#344253;color:#e8edf4;border:1px solid #455467;border-radius:18px;padding:8px 12px;font-size:10px;cursor:pointer}
+.post{background:#19212c;border:1px solid #303b49;border-radius:14px;padding:13px;margin-bottom:11px}
+.posthead{display:flex;align-items:center;gap:8px;margin-bottom:9px}.postname{font-size:10px;font-weight:650}.posttime{margin-left:auto;color:#8290a1;font-size:9px}.postbody{font-size:12px;line-height:1.75;color:#e0e5ec;white-space:pre-wrap}.postactions{display:flex;gap:17px;border-top:1px solid #2a3441;margin-top:10px;padding-top:9px;color:#8794a5;font-size:10px}.postactions button{border:0;background:none;color:inherit;font-size:10px;padding:0;cursor:pointer}.postactions button.liked{color:#d77d83}.commentbox{display:none;margin-top:9px}.commentbox.open{display:block}.commentbox input{width:100%;background:#0e141c;border:1px solid #344052;border-radius:9px;padding:9px;color:#e5eaf0;font-size:10px}
+.tabs{display:flex;gap:7px;margin-bottom:12px}.tab{background:#1b2430;border:1px solid #344052;color:#aeb9c7;padding:7px 10px;border-radius:14px;font-size:10px;cursor:pointer}.tab.active{background:#3a414d;color:#fff;border-color:#697485}
+.tilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{aspect-ratio:1.12;border-radius:12px;border:1px solid #3b4655;background:linear-gradient(145deg,#3a4553,#171e28);padding:10px;display:flex;align-items:end;font-size:10px;color:#d5dce5;cursor:pointer;position:relative;overflow:hidden}.tile:before{content:"";position:absolute;width:110px;height:110px;border:1px solid #ffffff17;border-radius:50%;right:-34px;top:-40px}.tile span{position:relative}
+.result{padding:12px 2px;border-bottom:1px solid #2b3542;cursor:pointer}.result h3{font-size:12px;color:#b8c9df;margin:0 0 5px}.result p{font-size:10px;color:#aeb8c6;line-height:1.6;margin:0}.result .url{font-size:9px;color:#78917f;margin-bottom:4px}
+.note{font-size:10px;line-height:1.7;color:#98a4b3}.danger{border-left:2px solid var(--red);padding:9px 11px;background:#241b21;color:#d6c3c7;font-size:11px;line-height:1.7}
+.homebarwrap{height:20px;flex:none;display:grid;place-items:center;background:#111720}.homebar{height:4px;width:100px;border-radius:9px;background:#f1f3f6;opacity:.8}
+.toast{position:absolute;bottom:35px;left:50%;transform:translateX(-50%);background:#e6eaf0;color:#151a22;padding:8px 13px;border-radius:18px;font-size:10px;opacity:0;transition:.2s;pointer-events:none;z-index:9;white-space:nowrap}.toast.show{opacity:1}
+.modal{position:absolute;inset:35px 0 20px;background:#080b10eF;z-index:8;display:none;align-items:center;justify-content:center;padding:22px}.modal.show{display:flex}.modalbox{width:100%;background:#1b222d;border:1px solid #3b4654;border-radius:18px;padding:16px}.modalbox h3{font-size:14px;margin:0 0 10px}.modalbox p{font-size:11px;color:#c1cad5;line-height:1.7}.modalbox button{float:right}
+@media(max-height:700px){.phone{min-height:580px}.clock{font-size:65px}.locktop{padding-top:24px}.notifs{margin-top:14px}.unlock{padding-bottom:18px}.apps{gap:13px 8px}}
+</style></head><body>
+<div class="phone"><div class="screen">
+<div class="status"><span id="statusTime">09:41</span><span class="status-right">● ● ●　▂▄▆　▰</span></div>
+<section class="view lock active" id="lock">
+ <div class="locktop"><div class="date" id="date">12月24日 星期四</div><div class="clock" id="clock">09:41</div><div class="weather">阴　12°　　空气质量优</div></div>
+ <div class="notifs">
+  <div class="notif"><div class="nh"><span>新闻 · 城市速报</span><span>08:58</span></div><div class="nt">市中心高架发生追尾事故</div><div class="nb">交警提醒：早高峰请绕行。事故未造成人员伤亡。</div></div>
+  <div class="notif"><div class="nh"><span>财经 · 商业观察</span><span>08:36</span></div><div class="nt">越界资本关联企业再度增持远岑科技</div><div class="nb">市场分析称，此次交易或将改变该行业竞争格局。越界方面暂未回应。</div></div>
+  <div class="notif"><div class="nh"><span>微信 · 沈宁哲</span><span>08:21</span></div><div class="nt">沈宁哲</div><div class="nb">醒了告诉我。早餐在厨房。</div></div>
+  <div class="notif"><div class="nh"><span>新闻 · 社会</span><span>昨天</span></div><div class="nt">某知名会所暂停营业进行内部整改</div><div class="nb">相关负责人表示，整改原因不便透露。</div></div>
+ </div>
+ <div class="unlock"><small>向右滑动以解锁</small><div class="slider" id="slider"><div class="slider-label">滑动解锁</div><div class="thumb" id="thumb"><svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></div></div></div>
+</section>
+<section class="view home" id="home">
+ <div class="homehead"><div><div class="eyebrow">THURSDAY · 个人设备</div><div class="greeting">早上好，陆淮序。</div></div><div class="avatar">陆</div></div>
+ <div class="widget"><div class="widgettop"><span>今日摘要</span><span>08:56 更新</span></div><p>天气阴，下午可能有雨。<br>未读消息 7 条 · 日历 2 项 · 今日步数 326 步。<br>沈宁哲：已读。你：尚未起床。</p></div>
+ <div class="apps">
+  <button class="app red" data-open="weibo"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M4 12c1-4 5-7 10-7 4 0 6 2 6 5 0 5-6 9-11 9-4 0-7-2-7-5 0-1 .7-2 2-2Z"/><path d="M8 14c1-2 4-3 6-2 2 1 1 3-1 4-2 1-5 0-5-2Z"/></svg></span><span class="appname">微博</span></button>
+  <button class="app green" data-open="contacts"><span class="appicon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6M17 8h4M17 12h4M17 16h4"/></svg></span><span class="appname">通讯录</span></button>
+  <button class="app" data-open="chatlist"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 3V5Z"/><path d="M8 9h8M8 13h5"/></svg></span><span class="appname">微信</span></button>
+  <button class="app gold" data-open="photos"><span class="appicon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 17 5-4 3 2 3-3 5 5"/></svg></span><span class="appname">照片</span></button>
+  <button class="app" data-open="browser"><span class="appicon"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span><span class="appname">浏览器</span></button>
+  <button class="app" data-open="notes"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"/></svg></span><span class="appname">备忘录</span></button>
+  <button class="app" data-open="files"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z"/></svg></span><span class="appname">文件</span></button>
+  <button class="app" data-open="calendar"><span class="appicon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 14h3M8 17h3"/></svg></span><span class="appname">日历</span></button>
+  <button class="app" data-open="music"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span class="appname">音乐</span></button>
+  <button class="app" data-open="wallet"><span class="appicon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 14h2"/></svg></span><span class="appname">钱包</span></button>
+  <button class="app" data-open="settings"><span class="appicon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m19 13 2 1-2 4-2-1-2 1v2H9v-2l-2-1-2 1-2-4 2-1v-2l-2-1 2-4 2 1 2-1V4h6v2l2 1 2-1 2 4-2 1z"/></svg></span><span class="appname">设置</span></button>
+ </div>
+ <div class="dock">
+  <button class="app" data-open="chatlist"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H9l-5 3V5Z"/></svg></span></button>
+  <button class="app" data-open="contacts"><span class="appicon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 2-6 6-6s6 2 6 6M17 8h4"/></svg></span></button>
+  <button class="app" data-open="photos"><span class="appicon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/></svg></span></button>
+  <button class="app" data-open="music"><span class="appicon"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/></svg></span></button>
+ </div>
+</section>
+<section class="view appview" id="appview"><div class="appbar"><button class="back" id="back">‹ 返回</button><div class="apptitle" id="apptitle">微博</div><div class="appsub" id="appsub"></div></div><div class="content" id="content"></div><div id="replyslot"></div></section>
+<div class="homebarwrap"><div class="homebar"></div></div><div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="modalbox"><h3 id="modalTitle"></h3><p id="modalText"></p><button class="action" onclick="closeModal()">知道了</button></div></div>
+</div></div>
+<script>
+const $=s=>document.querySelector(s), views={lock:$('#lock'),home:$('#home'),app:$('#appview')};
+function show(v){Object.values(views).forEach(x=>x.classList.remove('active'));views[v].classList.add('active')}
+function toast(t){let e=$('#toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),1600)}
+function modal(t,p){$('#modalTitle').textContent=t;$('#modalText').textContent=p;$('#modal').classList.add('show')}function closeModal(){$('#modal').classList.remove('show')}
+function tick(){let d=new Date(),h=String(d.getHours()).padStart(2,'0'),m=String(d.getMinutes()).padStart(2,'0');$('#clock').textContent=h+':'+m;$('#statusTime').textContent=h+':'+m;$('#date').textContent=(d.getMonth()+1)+'月'+d.getDate()+'日 '+['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][d.getDay()]}tick();setInterval(tick,30000);
+let drag=false,sx=0,ox=0;const thumb=$('#thumb'),slider=$('#slider');
+thumb.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;ox=thumb.offsetLeft;thumb.setPointerCapture(e.pointerId)});
+thumb.addEventListener('pointermove',e=>{if(!drag)return;let max=slider.clientWidth-thumb.clientWidth-10,x=Math.max(0,Math.min(max,ox+e.clientX-sx));thumb.style.transform=`translateX(${x}px)`;if(x>=max-2){drag=false;thumb.style.transform='translateX(0)';show('home')}});
+['pointerup','pointercancel'].forEach(n=>thumb.addEventListener(n,()=>{drag=false;thumb.style.transform='translateX(0)'}));
+slider.addEventListener('click',e=>{if(e.target!==thumb)toast('按住圆钮向右滑')});
+let current='';function openApp(k,title,sub,html,slot=''){current=k;$('#apptitle').textContent=title;$('#appsub').textContent=sub||'';$('#content').innerHTML=html;$('#replyslot').innerHTML=slot;show('app')}
+$('#back').onclick=()=>show('home');
+const contacts=[
+{id:'shen',name:'沈宁哲',remark:'沈宁哲（备注：祖宗）',face:'沈',time:'08:51',preview:'哥哥，醒了记得吃早餐。',tag:'置顶'},
+{id:'ke',name:'柯谨',remark:'柯谨',face:'柯',time:'昨天',preview:'沈总今天的行程已调整。'},
+{id:'zhou',name:'周既白',remark:'周既白',face:'周',time:'昨天',preview:'你上次说的那家店，老板跑路了。'},
+{id:'lin',name:'林放',remark:'林放',face:'林',time:'周二',preview:'今晚出来？老地方。'},
+{id:'xu',name:'徐闻',remark:'徐闻（摄影）',face:'徐',time:'周一',preview:'照片修好了，给你发原图。'},
+{id:'tang',name:'唐越',remark:'唐越',face:'唐',time:'周日',preview:'你微博那条我笑了一晚上。'},
+{id:'song',name:'宋知远',remark:'宋知远',face:'宋',time:'周六',preview:'你家那位是不是又来接你了？'},
+{id:'he',name:'何嘉树',remark:'何嘉树',face:'何',time:'周五',preview:'别装死，麻将三缺一。'},
+{id:'mo',name:'莫予安',remark:'莫予安',face:'莫',time:'周四',preview:'下次别带那位沈先生来，压力太大。'}
+];
+const chats={
+shen:[['in','哥哥，醒了记得吃早餐。','08:46'],['out','知道了。你今天不去公司？','08:48'],['in','等你吃完再去。','08:49'],['out','沈总现在这么闲？','08:50'],['in','陪哥哥的时间，不算闲。','08:51']],
+ke:[['in','陆先生，沈总上午的会议推迟了。','昨天 19:06'],['out','你们集团现在连老板回不回家也要排班？','昨天 19:08'],['in','只是确认行程。','昨天 19:09'],['out','那你挺辛苦的。','昨天 19:10'],['in','职责所在。','昨天 19:11']],
+zhou:[['in','你上次说的那家店，老板跑路了。','昨天 16:20'],['out','我推荐的是菜，不是老板。','昨天 16:22'],['in','主要是你丈夫坐在那儿，老板看起来像被收购了。','昨天 16:23']],
+lin:[['in','今晚出来？老地方。','周二 18:04'],['out','不一定。','周二 18:09'],['in','你以前不是最积极？','周二 18:10'],['out','已婚人士，行程复杂。','周二 18:12']],
+xu:[['in','照片修好了，给你发原图。','周一 14:20'],['out','挑两张发我，别把黑眼圈修没了。','周一 14:23'],['in','你确定？看起来像连续加班三天。','周一 14:24']],
+tang:[['in','你微博那条我笑了一晚上。','周日 22:11'],['out','谢谢，主要是婚姻生活提供素材。','周日 22:12'],['in','你老公知道你这么写吗？','周日 22:13']],
+song:[['in','你家那位是不是又来接你了？','周六 21:02'],['out','碰巧顺路。','周六 21:04'],['in','他车停在门口半小时了。','周六 21:05']],
+he:[['in','别装死，麻将三缺一。','周五 19:42'],['out','我没装死，我在躲酒局。','周五 19:45'],['in','那更该来，牌桌不喝酒。','周五 19:46']],
+mo:[['in','下次别带那位沈先生来，压力太大。','周四 23:01'],['out','他没做什么。','周四 23:03'],['in','他只问了我三次，你跟你熟不熟。','周四 23:04']]
+};
+function renderChat(id){let c=contacts.find(x=>x.id===id);let rows=(chats[id]||[]).map(m=>`<div class="chatrow ${m[0]==='out'?'me':''}">${m[0]==='in'?`<div class="face">${c.face}</div>`:''}<div><div class="bubble">${m[1]}</div><div class="chattime">${m[2]}</div></div></div>`).join('');
+let html=`<div class="section">与 ${c.remark} 的聊天</div>${rows}<div class="note" style="padding:10px 2px">—— 以上为最近聊天记录 ——</div>`;
+let slot=`<div class="replybar"><input id="replyInput" placeholder="发消息…"><button onclick="sendReply('${id}')">发送</button></div>`;
+openApp('chat-'+id,c.name,'微信',html,slot)}
+window.sendReply=function(id){let v=$('#replyInput')?.value.trim();if(!v)return;let c=contacts.find(x=>x.id===id);chats[id].push(['out',v,'刚刚']);chats[id].push(['in',id==='shen'?'嗯，哥哥。':id==='ke'?'收到。':'行，回头聊。','刚刚']);renderChat(id);toast('消息已发送')};
+function contactsPage(filter=''){let list=contacts.filter(c=>(c.name+c.remark).toLowerCase().includes(filter.toLowerCase()));let rows=list.map(c=>`<div class="contact" onclick="renderChat('${c.id}')"><div class="face">${c.face}</div><div class="grow"><div class="cname">${c.remark}</div><div class="preview">${c.preview}</div></div><div class="ctime">${c.time}</div></div>`).join('');openApp('contacts','通讯录','9 位联系人',`<input class="searchbox" placeholder="搜索联系人" oninput="contactsPageLive(this.value)"><div class="section">所有联系人　${list.length}</div><div id="contactRows">${rows}</div><p class="note">朋友不少。家人：0。</p>`)}
+window.contactsPageLive=function(v){let rows=contacts.filter(c=>(c.name+c.remark).toLowerCase().includes(v.toLowerCase())).map(c=>`<div class="contact" onclick="renderChat('${c.id}')"><div class="face">${c.face}</div><div class="grow"><div class="cname">${c.remark}</div><div class="preview">${c.preview}</div></div><div class="ctime">${c.time}</div></div>`).join('');$('#contactRows').innerHTML=rows||'<p class="note">没有找到这个人。</p>'};
+function chatList(){let rows=contacts.slice().sort((a,b)=>a.id==='shen'?-1:0).map(c=>`<div class="contact" onclick="renderChat('${c.id}')"><div class="face">${c.face}</div><div class="grow"><div class="cname">${c.name}</div><div class="preview">${c.preview}</div></div><div class="ctime">${c.time}</div></div>`).join('');openApp('chatlist','微信','消息',`<div class="section">最近聊天</div>${rows}`)}
+const posts=[
+['陆淮序','@lu_hx','今天 08:42','有人最近管得有点宽。\n我只是出门喝杯咖啡，不是准备携款潜逃。\n当然，某人可能觉得这两件事没有区别。','2','1'],
+['陆淮序','@lu_hx','昨天 23:17','婚姻生活很好。\n如果不考虑某人把“晚安”理解成“你今晚别想睡”的话。','0','0'],
+['陆淮序','@lu_hx','昨天 17:06','成年人的自由：\n1. 自己决定喝什么\n2. 自己决定几点回家\n3. 以上两项需报备。','4','2'],
+['陆淮序','@lu_hx','2天前','今天拍了张自拍。朋友说很有精神。\n我怀疑他没戴眼镜。','8','3'],
+['陆淮序','@lu_hx','3天前','越界集团的楼下咖啡不错。\n就是安保阵仗让我以为自己来谈判。','6','4'],
+['陆淮序','@lu_hx','4天前','问：丈夫太黏人怎么办？\n答：先确认是不是自己惯的。\n追问：如果是呢？\n答：那就当没问。','12','5'],
+['陆淮序','@lu_hx','上周','有人送了我一束花。\n挺好看的。放在客厅了。\n家里那位看了三分钟，问我花店地址。','5','2'],
+['陆淮序','@lu_hx','上周','今天终于一个人出门了。\n司机在后面跟了两条街。\n我甚至不知道该夸他敬业还是该报警。','11','7'],
+['陆淮序','@lu_hx','上周','自拍。不要问为什么背景里有一辆黑色轿车。','19','6'],
+['陆淮序','@lu_hx','5天前','今天有人问我婚后最大的变化是什么。\\n我说：手机电量终于稳定了。\\n因为有人每天检查我有没有按时回家。','7','3'],
+['陆淮序','@lu_hx','6天前','朋友约饭，问我能不能带家属。\\n我说可以。\\n然后他们集体改成了线上会议。','14','8'],
+['陆淮序','@lu_hx','上周','家里新添了一盆绿植。\\n据说生命力顽强。\\n希望它能活过这个家里的安保审查。','9','4'],
+['陆淮序','@lu_hx','上周','今天试图自己开车出门。\\n钥匙不在原位。\\n我怀疑它已经申请调岗了。','16','9'],
+['陆淮序','@lu_hx','上周','越界集团食堂居然有糖醋排骨。\\n我问能不能打包。\\n柯谨看我的眼神像在评估风险。','10','6'],
+['陆淮序','@lu_hx','上周','有人送我一张黑卡。\\n我问能不能换成超市购物卡。\\n对方沉默了很久。','21','12'],
+['陆淮序','@lu_hx','两周前','成年人应该有自己的社交圈。\\n我的社交圈目前包括：朋友、司机、保镖，以及朋友的心理阴影。','18','7'],
+['陆淮序','@lu_hx','两周前','偶尔觉得自己像被精心饲养的猫。\\n区别是猫可以跳窗。','25','11'],
+['陆淮序','@lu_hx','两周前','今日穿搭：出门五分钟，收到三条“外套穿好”的消息。\\n时尚博主宣布退网。','13','5'],
+['陆淮序','@lu_hx','两周前','我问沈宁哲是不是不放心我。\\n他说不是。\\n然后把我的定位共享续费了一年。','29','16'],
+['陆淮序','@lu_hx','三周前','最近在研究烹饪。\\n目前掌握：煎蛋、煮面、让厨房阿姨不要告诉沈宁哲我炸过锅。','17','6'],
+['陆淮序','@lu_hx','三周前','有些人开会喜欢带笔记本。\\n有些人喜欢带律师。\\n我认识的那位喜欢带柯谨。','22','10'],
+['陆淮序','@lu_hx','三周前','朋友说我变得顾家了。\\n我说不是，我只是知道家门密码已经换过三次。','31','14'],
+['陆淮序','@lu_hx','上个月','周末计划：睡到自然醒、喝咖啡、看电影。\\n实际计划：等沈先生结束会议，再决定以上事项。','27','9'],
+['陆淮序','@lu_hx','上个月','有人问我是不是被宠坏了。\\n我觉得这个问题很没有礼貌。\\n但答案可能是肯定的。','36','18']
+];
+const postComments=[
+[['唐越','你这叫婚姻生活？我看像公司考勤。'],['周既白','咖啡店地址发我，我去看看安保规格。']],
+[['林放','晚安两个字现在有这么多附加条款？'],['陆淮序回复 林放','你不懂，已婚人士时间宝贵。']],
+[['徐闻','第三条写得很熟练。'],['宋知远','建议把“报备”改成“申请”。']],
+[['唐越','这张不错，终于不像证件照了。'],['陆淮序回复 唐越','你上次拍的才像遗照。']],
+[['周既白','我去过，门口站着四个保镖。咖啡挺好喝。'],['林放','这评价怎么听着像踩点。']],
+[['莫予安','追问：如果不是自己惯的呢？'],['陆淮序回复 莫予安','那就更不建议问了。']],
+[['宋知远','花店老板后来还好吗？'],['陆淮序回复 宋知远','不知道，没敢问。']],
+[['唐越','跟了两条街还叫一个人出门吗？'],['周既白','这叫车队随行。']],
+[['徐闻','背景那辆车拍得挺清楚。'],['陆淮序回复 徐闻','谢谢，不需要拍它。']],
+[['唐越','这叫智能家居，连钥匙都有自己的想法。'],['周既白','建议你和钥匙谈谈自由。']],
+[['林放','我们不是改线上，是怕你家那位来旁听。'],['陆淮序回复 林放','他没那么闲。']],
+[['徐闻','绿植：我申请调离这个家庭。'],['唐越','批准，下一位。']],
+[['周既白','钥匙可能只是想活着。'],['陆淮序回复 周既白','你最近话很多。']],
+[['柯谨','食堂正常供餐。'],['陆淮序回复 柯谨','你为什么也在看微博？']],
+[['宋知远','超市购物卡听起来更实用。'],['陆淮序回复 宋知远','终于有个正常人。']],
+[['莫予安','你的社交圈还挺有层次。'],['唐越','主要是层层把门。']],
+[['周既白','猫：至少我有自己的猫爬架。'],['陆淮序回复 周既白','你最好别让我知道你在哪。']],
+[['徐闻','外套颜色不错。'],['陆淮序回复 徐闻','谢谢，穿上它的人没有选择权。']],
+[['唐越','定位共享续费一年是什么操作？'],['周既白','家庭套餐吧。']],
+[['林放','厨房阿姨应该有职业操守。'],['陆淮序回复 林放','她有，而且很忠诚。']],
+[['柯谨','沈总开会不带律师。'],['陆淮序回复 柯谨','他带你更吓人。']],
+[['宋知远','门锁升级了几次？'],['陆淮序回复 宋知远','不想回忆。']],
+[['唐越','自然醒的定义是沈总几点起？'],['陆淮序回复 唐越','你可以停止提问。']],
+[['莫予安','宠坏了就宠坏了，别嘴硬。'],['陆淮序回复 莫予安','你今天也很闲。']]
+];
+function weibo(tab='全部'){
+ let visible=posts.map((p,i)=>({...p,index:i})).filter((p)=>tab==='全部'||(tab==='原创'&&p.index%2===0)||(tab==='评论'&&[3,5,7].includes(p.index)));
+ let html=`<div class="tabs">${['全部','原创','评论'].map(t=>`<button class="tab ${tab===t?'active':''}" onclick="weibo('${t}')">${t}</button>`).join('')}</div><div class="section">微博　·　${visible.length} 条动态</div>`;
+ html+=visible.map(p=>{let cs=postComments[p.index]||[];return `<div class="post"><div class="posthead"><div class="face" style="width:30px;height:30px">陆</div><div><div class="postname">陆淮序 <span class="muted">@lu_hx</span></div><div class="meta" style="margin:3px 0 0">${p[2]}</div></div><div class="posttime">公开</div></div><div class="postbody">${p[3]}</div><div class="postactions"><button onclick="likePost(this)">♡ <span>${p[4]}</span></button><button onclick="toggleComment(this)">评论 ${p[5]}</button><button onclick="toast('已复制微博链接')">转发 ↗</button></div><div class="commentbox open">${cs.map(c=>`<div style="display:flex;gap:7px;padding:7px 0;border-top:1px solid #2a3441"><span style="font-size:10px;color:#b7c3d1;white-space:nowrap">${c[0]}</span><span style="font-size:10px;color:#cbd3dd;line-height:1.6">${c[1]}</span></div>`).join('')}<input placeholder="回复这条微博…" onkeydown="if(event.key==='Enter'){this.value='';toast('评论已发送')}"></div></div>`}).join('');
+ html+=`<p class="note">共 ${posts.length} 条微博</p>`;openApp('weibo','微博','@lu_hx',html)
+}
+window.weibo=weibo;window.likePost=function(b){let s=b.querySelector('span');let n=Number(s.textContent);s.textContent=n+1;b.classList.add('liked')};window.toggleComment=function(b){b.parentElement.nextElementSibling.classList.toggle('open')};
+function browser(q=''){
+let searches=['越界集团 最新新闻','沈宁哲 公开资料','远岑科技 股权变动','越界集团 人事调整','越界资本 投资版图','越界集团 总部地址','越界集团 慈善基金','越界集团 旗下企业','沈宁哲 出席活动','越界集团 新项目','越界集团 安保招标','越界集团 年度报告','越界集团 新闻发布会','远岑科技 新董事','越界集团 海外合作','越界集团 商务中心','陆淮序 摄影展','静安路 餐厅推荐','本市交通管制 通告','婚后财产协议 注意事项'];
+let news=[
+['财经观察｜越界资本增持远岑科技','越界资本旗下投资主体近日完成新一轮增持。分析人士认为，此举可能意味着双方将在技术与供应链领域展开更深层合作。'],
+['商业周刊｜越界集团调整区域业务架构','越界集团宣布整合部分区域业务线。公告措辞简短，市场关注其后续管理团队安排。'],
+['城市新闻｜滨江综合体更换运营方','滨江项目原运营团队已完成交接。新运营方背景尚未对外披露，项目预计按原计划推进。'],
+['财经快讯｜越界资本参与新材料项目融资','一项新材料产业基金完成首轮募集。公开信息显示，越界资本为主要出资方之一。'],
+['企业动态｜越界集团发布年度公益项目名单','集团旗下公益基金公布年度资助方向，涵盖城市教育、公共空间与应急救助。'],
+['行业观察｜越界集团总部大楼完成改造','总部大楼部分楼层将重新规划。物业方表示，改造属于常规办公空间升级。'],
+['市场消息｜远岑科技董事会成员变更','远岑科技公告显示，董事会成员出现调整。公司称经营计划与日常业务不受影响。'],
+['社会新闻｜某高端会所暂停营业','该场所发布临时停业公告，称将进行设备检修与内部流程调整。恢复营业时间另行通知。'],
+['财经观察｜越界系企业新增两项专利','两家关联企业近期公开专利信息，涉及智能物流与工业安全管理。'],
+['本地新闻｜商务区周边交通管理升级','相关道路将实施分时段交通管理。通告提醒市民提前规划出行路线。'],
+['商业快讯｜越界集团与海外机构签署合作备忘录','双方拟在合规咨询与产业研究方面开展合作，具体项目仍在评估阶段。'],
+['人物专访｜沈宁哲：不接受没有准备的答案','一篇旧访谈近日再次被转载。沈宁哲在访谈中谈及企业管理、风险控制与长期投资。']
+];
+let val=q||'';let html=`<input class="searchbox" id="webq" value="${val}" placeholder="搜索网页或输入网址" onkeydown="if(event.key==='Enter')browser(this.value)"><div class="section">${val?'搜索结果':'搜索记录'}</div>`;
+if(!val)html+=searches.map(x=>`<div class="result" onclick="browser('${x}')"><h3>${x}</h3><p>历史搜索　·　点击查看结果</p></div>`).join('')+`<div class="section" style="margin-top:18px">越界相关新闻</div>`+news.map(r=>`<div class="result" onclick="modal('${r[0]}','${r[1]}')"><div class="url">news.yuejie.example</div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')+`<div class="section" style="margin-top:18px">收藏夹</div><div class="card" onclick="browser('越界集团 官方网站')"><h3>越界集团</h3><p>企业信息与新闻动态</p></div><div class="card" onclick="browser('本地生活指南')"><h3>城市生活指南</h3><p>餐厅、展览与周末活动</p></div>`;
+else{let matches=(val.includes('越界')||val.includes('沈宁哲')||val.includes('远岑'))?news:[['生活指南｜近期热门内容','为你整理了相关主题的文章、讨论与实用信息。'],['问答社区｜大家怎么看？','有用户分享了自己的经历，也有人提出了不同意见。'],['本地资讯｜最新动态','更多信息将在核实后更新。']];html+=matches.map(r=>`<div class="result" onclick="modal('${r[0]}','${r[1]}')"><div class="url">news.yuejie.example</div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('')}
+openApp('browser','浏览器','无痕浏览已关闭',html)}
+window.browser=browser;
+function photos(){let labels=['咖啡店窗边 · 今天','陆淮序 · 自拍','餐桌 · 昨晚','一截黑色袖口','旧宅庭院','模糊的车窗倒影','花束 · 上周','海边 · 去年','朋友聚会 · 上周','夜景 · 23:48','餐厅包厢','未命名'];openApp('photos','照片','最近项目',`<div class="section">最近项目　·　128 张照片</div><div class="tilegrid">${labels.map(x=>`<div class="tile" onclick="modal('${x}','')"><span>${x}</span></div>`).join('')}</div><p class="note" style="margin-top:12px">最近删除　·　3 项</p>`)}
+function notes(){openApp('notes','备忘录','iCloud 已同步',`<div class="section">置顶</div>
+<div class="card" onclick="modal('最近需要记住的事','1. 买咖啡豆。\\n2. 把阳台那盆快死的植物救一下。\\n3. 不要在沈宁哲面前说“我自己可以”。\\n4. 记得把朋友聚会地址发给司机。\\n5. 不要再把手机落在客厅。')"><div class="meta">置顶 · 今天 07:52</div><h3>最近需要记住的事</h3></div>
+<div class="card" onclick="modal('给自己','他现在看起来确实比以前正常。\\n正常到有时候会忘记，他只是学会了把事情做得更体面。\\n\\n这句话写得有点像文学青年。删掉。')"><div class="meta">昨天 22:40</div><h3>给自己</h3></div>
+<div class="card" onclick="modal('聚会名单','周既白、林放、徐闻、唐越、宋知远。\\n备注：不要临时加人。\\n备注二：沈宁哲说他不介意。\\n备注三：他说不介意的时候最好确认一下。')"><div class="meta">上周</div><h3>周末聚会</h3></div>
+<div class="card" onclick="modal('咖啡豆','中烘。不要买上次那款。')"><div class="meta">上周</div><h3>咖啡豆</h3></div>
+<div class="card" onclick="modal('餐厅地址','静安路 18 号，二楼。周六 19:30。')"><div class="meta">两周前</div><h3>餐厅地址</h3></div>
+<div class="danger" onclick="modal('最近删除','最近删除　·　3 项')">最近删除　·　3 项</div>`)}
+function files(){openApp('files','文件','最近打开',`<div class="card" onclick="modal('房屋产权及婚后资产协议.pdf','PDF 文档 · 18 页。\\n签署双方：陆淮序、沈宁哲。')"><div class="meta">PDF · 4.2 MB · 今天 00:18</div><h3>房屋产权及婚后资产协议.pdf</h3><p>今天 00:18 打开</p></div><div class="card" onclick="modal('scan_0718.jpg','JPG 图片 · 2.8 MB。')"><div class="meta">JPG · 2.8 MB</div><h3>scan_0718.jpg</h3><p>图片文件</p></div><div class="card" onclick="modal('旧档案','加密文件夹。')"><div class="meta">加密文件夹</div><h3>旧档案</h3><p>文件夹</p></div><div class="card" onclick="modal('旅行证件','文件夹 · 6 项。')"><div class="meta">文件夹 · 6 项</div><h3>旅行证件</h3><p>文件夹</p></div>`)}
+function calendar(){openApp('calendar','日历','12月',`<div class="section">今天 · 12月24日</div><div class="card"><div class="meta">10:30 · 家</div><h3>早餐</h3><p>参与者：陆淮序、沈宁哲<br>备注：不要把早餐拖成午餐。</p></div><div class="card"><div class="meta">14:00 · 越界集团</div><h3>与沈宁哲会面</h3><p>参与者：沈宁哲、柯谨<br>备注：陆先生不必参加。</p></div><div class="card"><div class="meta">20:00 · 待定</div><h3>朋友聚餐</h3><p>参与者：周既白、林放等<br>状态：待确认</p></div><div class="note">明天：暂无安排。沈宁哲已查看此日历。</div>`)}
+function music(){openApp('music','音乐','最近播放',`<div class="section">最近播放</div>${['Late Night Walk','Nothing Personal','旧唱片 A 面','Rain on Glass','慢一点'].map((x,i)=>`<div class="contact" onclick="toast('正在播放：${x}')"><div class="face">♫</div><div class="grow"><div class="cname">${x}</div><div class="preview">${['独立音乐 · 3:42','爵士 · 4:08','收藏 · 2:56','氛围 · 3:21','华语 · 4:11'][i]}</div></div><div class="ctime">▶</div></div>`).join('')}<p class="note">最近播放列表中有一首歌被重复播放了 27 次。</p>`)}
+function wallet(){openApp('wallet','钱包','卡包',`<div class="card"><div class="meta">银行卡</div><h3>招商银行 · 尾号 0816</h3><p>陆淮序</p></div><div class="card"><div class="meta">交通卡</div><h3>城市通</h3><p>余额：¥ 126.50</p></div><div class="card"><div class="meta">票券</div><h3>私人会所 · 双人晚餐券</h3><p>赠送人：沈宁哲</p></div><div class="note">最近一笔消费：咖啡 ¥ 38.00。付款后 4 分钟，收到一条“在哪”的消息。</div>`)}
+function settings(){openApp('settings','设置','陆淮序的 iPhone',`<div class="card"><h3>陆淮序</h3><p>Apple ID · lu***@icloud.com</p></div>${[['蓝牙','已连接：车载音响'],['无线局域网','Home_5G'],['通知','微博、微信、日历'],['隐私与安全','定位服务已开启'],['屏幕使用时间','昨日 6 小时 42 分钟'],['电池','最大容量 94%']].map(x=>`<div class="contact"><div class="grow"><div class="cname">${x[0]}</div><div class="preview">${x[1]}</div></div><div class="ctime">›</div></div>`).join('')}<p class="note">屏幕使用时间：微信 2小时18分；微博 1小时06分；浏览器 48分钟。</p>`)}
+const handlers={weibo:()=>weibo(),contacts:()=>contactsPage(),chatlist:chatList,photos,notes,browser:()=>browser(),files,calendar,music,wallet,settings};
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>handlers[b.dataset.open]?.()));
+</script></div></div></body></html>
